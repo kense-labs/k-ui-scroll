@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `61f28e3eeca79429bb391d8fe27c0f8ae489cf6e`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `fdf1b9f42b8a972cf8593d73cf104781a3bb343e`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为可滚动视口偏移与阻尼惯性步进器，严格钳制在内容可滚动范围内并拒绝零视口或负内容高度。
 - [独立判据及枚举](model.k) 生成 48 个观察值，期望为真的有 16 个，为假的有 32 个。
 - 输入边界为视口高度、内容总高、当前偏移与增量步长共 48 组滚动钳制验证。
-- 契约文件 SHA-256 为 `37d75c7067ae3b853b0dca6a7a80c16546fa3e4a97a146d48334097ddf53fa06`。
+- 契约文件 SHA-256 为 `028c2d61302e7a2d45a02988865c8093c4bb028f4dd47aebe56725b50829a653`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    let max_off = core::max_offset(content_h, viewport_h);` 改为 `    let max_off = content_h;` 后，第 32 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    let max_off = ui_scroll_core::max_offset(content_h, viewport_h);` 改为 `    let max_off = content_h;` 后，第 32 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
