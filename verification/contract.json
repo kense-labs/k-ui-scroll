@@ -1,0 +1,8 @@
+{
+  "scope": "可滚动视口偏移与阻尼惯性步进器，严格钳制在内容可滚动范围内并拒绝零视口或负内容高度。",
+  "domain": "视口高度、内容总高、当前偏移与增量步长共 48 组滚动钳制验证。",
+  "mutant": [
+    "    let max_off = core::max_offset(content_h, viewport_h);",
+    "    let max_off = content_h;"
+  ]
+}
