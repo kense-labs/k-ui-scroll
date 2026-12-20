@@ -1,4 +1,4 @@
-namespace core;
+namespace ui_scroll_core;
 
 fn max_offset(content_h: i64, viewport_h: i64) -> i64 {
     return if content_h > viewport_h { content_h - viewport_h } else { 0 };

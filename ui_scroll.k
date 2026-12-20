@@ -1,7 +1,7 @@
 namespace ui_scroll;
 
 import std;
-import .internal.core;
+import .internal.ui_scroll_core;
 
 struct ScrollResult {
     ok:         bool = false,
@@ -21,8 +21,8 @@ fn scroll_by(viewport_h: i64, content_h: i64, current: i64, delta: i64) -> Scrol
     if viewport_h <= 0 || content_h < 0 || current < 0 {
         return ScrollResult { ok: false, rc: 1, .. };
     }
-    let max_off = core::max_offset(content_h, viewport_h);
+    let max_off = ui_scroll_core::max_offset(content_h, viewport_h);
     let raw = current + delta;
-    let next = core::clamp(raw, 0, max_off);
+    let next = ui_scroll_core::clamp(raw, 0, max_off);
     return ScrollResult { ok: true, rc: 0, offset: next, clamped: next != raw, max_offset: max_off };
 }
