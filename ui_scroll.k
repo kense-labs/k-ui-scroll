@@ -11,13 +11,13 @@ struct ScrollResult {
     max_offset: i64  = 0,
 }
 
-fn scroll_diagnostic(rc: i64) -> const u8[:] {
+inline fn scroll_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_scroll_bounds"; }
     return "unknown_error";
 }
 
-fn scroll_by(viewport_h: i64, content_h: i64, current: i64, delta: i64) -> ScrollResult {
+inline fn scroll_by(viewport_h: i64, content_h: i64, current: i64, delta: i64) -> ScrollResult {
     if viewport_h <= 0 || content_h < 0 || current < 0 {
         return ScrollResult { ok: false, rc: 1, .. };
     }
